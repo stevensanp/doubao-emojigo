@@ -982,8 +982,8 @@
     "12-31"
    ],
    "calendar": "solar",
-   "status": "pending",
-   "used_at": null
+   "status": "used",
+   "used_at": "2026-12-22"
   },
   {
    "id": "lov-01",
