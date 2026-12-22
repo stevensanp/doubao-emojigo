@@ -1,4 +1,4 @@
-# sticker-sheet · 微信动态表情包流水线（Seedream 5.5 / 豆包电脑版）
+# emoji-sheet（表情宫格）· 微信动态表情包流水线（Seedream 5.5 / 豆包电脑版）
 
 一套 24 个动态表情（240×240、3 帧 GIF、纯白底、≤60KB），只用 **6 张图** 生成：一张干净定妆照做唯一形象基准，一张 2×2 定妆照抠出封面 / 图标 / 12 张横幅，三张 **4 行 × 6 列** 宫格（每张 8 个表情 × 3 帧），一张 2:1 赞赏合图。生图交给豆包电脑版内置生图（Seedream 5.5），本地脚本负责提示词、切片、抠图、总览页、上传文案与验收报告。
 
@@ -53,7 +53,7 @@ python scripts/pipeline.py verify --out-dir runs/new-years-eve
 ## 目录结构
 
 ```
-sticker-sheet/
+emoji-sheet/
 ├── SKILL.md                       # 给 AI Agent 的操作手册（Skill 定义）
 ├── scripts/pipeline.py            # prompts / build / verify 三个子命令
 ├── references/
