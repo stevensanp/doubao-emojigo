@@ -1,0 +1,13 @@
+Four equal square panels arranged 2×2 on white background. NO grid lines, NO borders between panels — just clean white space separating them. All 4 panels feature the SAME 金色小闹钟拟人角色：圆润的金色圆形表盘就是它的脸，表盘是奶白色底，上面有一对弯弯的黑色大眼睛、粉色腮红和微笑小嘴；表盘顶部两侧各有一个银色小铃铛（像一对耳朵），头顶戴一顶红色小礼帽；表盘两侧有两只金色小短手，表盘底部有两只金色小短脚；2D扁平矢量插画、粗黑描边、表情包画风，角色配色不含任何绿色, looking identical across every panel.
+
+PANEL 1 (TOP-LEFT) — FULL BODY COVER: The character standing, full body centered. Solid GREEN background (#00FF00). No text.
+
+PANEL 2 (TOP-RIGHT) — HEAD CLOSEUP ICON: Extreme closeup of the face. Solid GREEN background (#00FF00). No text.
+
+PANEL 3 (BOTTOM-LEFT) — BANNER SCENE 1: Richly detailed indoor scene appropriate to this character's identity, filling ENTIRE panel. Character centered, no solid background. No text.
+
+PANEL 4 (BOTTOM-RIGHT) — BANNER SCENE 2: Richly detailed outdoor scene appropriate to this character's identity, filling ENTIRE panel. Character centered, vibrant colors, no solid background. No text.
+
+CRITICAL: IDENTICAL character in all 4 panels. Strict 2×2 equal grid, no dividing lines, square 1:1.
+REFERENCE IMAGE (appearance lock): It shows THIS set's main character as one clean upper-body portrait on plain pure white background. Reuse EXACTLY its species, fur or skin tone, face shape and features, muzzle or light facial patch, hairstyle, glasses or any other accessory (including whether it has one at all), clothing style and colors, blush, outline weight and overall drawing style in ALL 4 panels, so all four look like the SAME character by the SAME artist. Do NOT change any of these, do NOT swap the species, and do NOT add accessories the reference does not have. ONLY the appearance is borrowed: the white background is NOT part of the character - PANEL 1 and PANEL 2 MUST still use the specified solid GREEN chroma-key background, PANEL 3 and PANEL 4 still full detailed scenes appropriate to this character's identity. Do NOT copy the reference framing, pose, or any text. The reference shows upper body only; complete the lower body naturally in PANEL 1 in the same style. No text, no grid, no extra characters anywhere.
+

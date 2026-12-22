@@ -1,0 +1,62 @@
+[
+  {
+    "step": 0,
+    "file": "_img0.png",
+    "prompt": "prompt_0_img0.txt",
+    "aspect": "1:1",
+    "w": 1536,
+    "h": 1536,
+    "ref": null,
+    "note": "图0 干净形象基准：纯文生图，不带参考图"
+  },
+  {
+    "step": 1,
+    "file": "_img1.png",
+    "prompt": "prompt_1_img1.txt",
+    "aspect": "1:1",
+    "w": 1536,
+    "h": 1536,
+    "ref": "_img0.png",
+    "note": "图1 2×2 定妆照：带上图0 的 URL 做参考图（只锁形象）"
+  },
+  {
+    "step": 2,
+    "file": "_img2_gridA.png",
+    "prompt": "prompt_2_gridA.txt",
+    "aspect": "3:2",
+    "w": 1872,
+    "h": 1248,
+    "ref": "_img0.png",
+    "note": "图2 表情 01–08 宫格（4 行×6 列），参考图=图0"
+  },
+  {
+    "step": 3,
+    "file": "_img3_gridB.png",
+    "prompt": "prompt_3_gridB.txt",
+    "aspect": "3:2",
+    "w": 1872,
+    "h": 1248,
+    "ref": "_img0.png",
+    "note": "图3 表情 09–16 宫格（4 行×6 列），参考图=图0"
+  },
+  {
+    "step": 4,
+    "file": "_img4_gridC.png",
+    "prompt": "prompt_4_gridC.txt",
+    "aspect": "3:2",
+    "w": 1872,
+    "h": 1248,
+    "ref": "_img0.png",
+    "note": "图4 表情 17–24 宫格（4 行×6 列），参考图=图0"
+  },
+  {
+    "step": 5,
+    "file": "_img5_tips.png",
+    "prompt": "prompt_5_tips.txt",
+    "aspect": "2:1",
+    "w": 1872,
+    "h": 936,
+    "ref": "_img0.png",
+    "note": "图5 2:1 赞赏合图（左引导 / 右致谢），参考图=图0"
+  }
+]

@@ -1,0 +1,17 @@
+【sticker-sheet 验收报告】
+目录：D:\myskills\workflow\sticker-sheet\examples\output\new-years-eve
+
+[PASS] GIF 数量 —— 24/24
+[PASS] GIF 规格 240×240 · 3帧 · ≤60KB —— 全部合格
+[PASS] cover.png —— 240×240 RGBA 透明占比 66% 41.7KB
+[PASS] icon.png —— 50×50 RGBA 透明占比 19% 5.4KB
+[PASS] banners 12 张 750×400 —— 12 张，最大 82KB
+[PASS] tip_guide.jpg —— 750×560 49KB
+[PASS] tip_thanks.jpg —— 750×750 83KB
+[PASS] _suite24_overview.png —— 存在
+[PASS] index.html 内嵌 24 个 GIF —— 内嵌 24 个
+[PASS] 上传填写内容.txt —— 存在
+[PASS] 6 张生图原图 _img0~_img5 —— _img0.png, _img1.png, _img2_gridA.png, _img3_gridB.png, _img4_gridC.png, _img5_tips.png
+[PASS] 上传包 zip —— new-years-eve_上传包.zip
+
+结论：12/12 项通过
