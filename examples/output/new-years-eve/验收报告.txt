@@ -1,5 +1,5 @@
-【emoji-sheet 验收报告】
-目录：D:\myskills\workflow\emoji-sheet\examples\output\new-years-eve
+【emoji-worker 验收报告】
+目录：D:\myskills\workflow\emoji-worker\examples\output\new-years-eve
 
 [PASS] GIF 数量 —— 24/24
 [PASS] GIF 规格 240×240 · 3帧 · ≤60KB —— 全部合格

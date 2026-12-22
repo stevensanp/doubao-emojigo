@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""emoji-sheet · 微信动态表情包流水线（Seedream 5.5 / 豆包电脑版内置生图版）
+"""emoji-worker · 微信动态表情包流水线（Seedream 5.5 / 豆包电脑版内置生图版）
 
 每套 24 个动态表情 = 6 张图（全部由豆包电脑版内置生图 Seedream 5.5 生成）：
   图0  单张干净半身定妆照        1:1  → 全套唯一形象基准（纯白底、无文字、无分格、无道具）
@@ -665,7 +665,7 @@ def verify_outputs(out_dir):
 
     # 整体结论
     fails = [r for r in rows if not r[0]]
-    lines = ["【emoji-sheet 验收报告】", f"目录：{out_dir}", ""]
+    lines = ["【emoji-worker 验收报告】", f"目录：{out_dir}", ""]
     for ok, item, msg in rows:
         lines.append(f"[{'PASS' if ok else 'FAIL'}] {item} —— {msg}")
     lines.append("")
@@ -752,7 +752,7 @@ def cmd_verify(args):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="emoji-sheet · 微信动态表情包流水线（Seedream 5.5 / 豆包电脑版版）")
+    ap = argparse.ArgumentParser(description="emoji-worker · 微信动态表情包流水线（Seedream 5.5 / 豆包电脑版版）")
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("prompts", help="输出 6 份生图提示词 + gen_plan.json")
     p.add_argument("--char", required=True, help="角色配置 char.json 路径")
