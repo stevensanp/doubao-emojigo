@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
-"""emoji-worker · 微信动态表情包流水线（Seedream 5.5 / 豆包电脑版内置生图版）
+"""doubao-emojigo（表情工坊）· 微信动态表情包流水线（默认豆包电脑版内置生图 Seedream 5.5）
 
-每套 24 个动态表情 = 6 张图（全部由豆包电脑版内置生图 Seedream 5.5 生成）：
+每套 24 个动态表情 = 6 张图（默认由豆包电脑版内置生图 Seedream 5.5 生成；
+其他宿主可换用任何能出图并支持参考图的生图模型，本脚本不绑定模型、不调 API）：
   图0  单张干净半身定妆照        1:1  → 全套唯一形象基准（纯白底、无文字、无分格、无道具）
   图1  2×2 定妆照                 1:1  → cover.png(240) / icon.png(50) / banners/(12×750×400)
   图2  表情 01–08  宫格 4行×6列   3:2  → gif/01..08.gif（每行 2 个表情，每个 3 帧）
@@ -9,12 +10,15 @@
   图4  表情 17–24  宫格 4行×6列   3:2  → gif/17..24.gif
   图5  2:1 赞赏合图               2:1  → tip_guide.jpg(750×560) / tip_thanks.jpg(750×750)
 
-本脚本不调用任何生图 API，只做三件事：
+依赖只有 Python 3 + Pillow + numpy（不需要 Node.js）。
+子命令：
+  check    检查本机 Python / Pillow / numpy 是否就绪
   prompts  输出 6 份生图提示词 + gen_plan.json（每张图的宽高建议、参考图、保存文件名）
   build    读取 _img0.._img5 原图 → 本地后处理 → 上传填写内容.txt → 总览页 → zip → 验收报告
   verify   只跑验收检查
 
-用法:
+用法（--out-dir 省略时默认存到 ./emoji-output/<char_id>/）:
+  python scripts/pipeline.py check
   python scripts/pipeline.py prompts --char examples/chars/new-years-eve.json --out-dir runs/new-years-eve
   python scripts/pipeline.py build   --char examples/chars/new-years-eve.json --out-dir runs/new-years-eve
   python scripts/pipeline.py verify  --out-dir runs/new-years-eve
@@ -27,8 +31,15 @@ import sys
 import zipfile
 from pathlib import Path
 
-import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+# Pillow / numpy 延迟容错：缺依赖时 `check` 仍能运行并给出安装提示
+try:
+    import numpy as np
+    from PIL import Image, ImageDraw, ImageFont
+    _DEPS_OK = True
+    _DEPS_ERR = ""
+except Exception as _exc:  # noqa: BLE001
+    _DEPS_OK = False
+    _DEPS_ERR = repr(_exc)
 
 try:
     sys.stdout.reconfigure(encoding="utf-8")
@@ -665,7 +676,7 @@ def verify_outputs(out_dir):
 
     # 整体结论
     fails = [r for r in rows if not r[0]]
-    lines = ["【emoji-worker 验收报告】", f"目录：{out_dir}", ""]
+    lines = ["【doubao-emojigo 验收报告】", f"目录：{out_dir}", ""]
     for ok, item, msg in rows:
         lines.append(f"[{'PASS' if ok else 'FAIL'}] {item} —— {msg}")
     lines.append("")
@@ -688,9 +699,46 @@ def load_char(path):
     return char
 
 
+def resolve_out_dir(char, out_dir):
+    """--out-dir 省略时，默认存到「当前目录/emoji-output/<char_id>/」"""
+    if out_dir:
+        return Path(out_dir).resolve()
+    return (Path.cwd() / "emoji-output" / char["char_id"]).resolve()
+
+
+def require_deps():
+    if not _DEPS_OK:
+        sys.exit(
+            "ERROR: 缺少 Python 依赖（本流水线只需要 Python 3 + Pillow + numpy，不需要 Node.js）："
+            + _DEPS_ERR
+            + "\n请执行: python -m pip install pillow numpy\n装好后先跑: python scripts/pipeline.py check"
+        )
+
+
+def cmd_check(args):
+    import platform
+    print("Python", platform.python_version(), "|", platform.system())
+    ok = True
+    try:
+        import PIL
+        from PIL import Image, ImageDraw, ImageFont  # noqa: F401
+        print("Pillow", PIL.__version__, "OK")
+    except Exception as e:  # noqa: BLE001
+        ok = False
+        print("Pillow 缺失:", e, "→ python -m pip install pillow")
+    try:
+        import numpy
+        print("numpy", numpy.__version__, "OK")
+    except Exception as e:  # noqa: BLE001
+        ok = False
+        print("numpy 缺失:", e, "→ python -m pip install numpy")
+    print("ENV OK —— 可以开始（不需要 Node.js）" if ok else "ENV MISSING —— 请先安装上面的缺项")
+    sys.exit(0 if ok else 1)
+
+
 def cmd_prompts(args):
     char = load_char(args.char)
-    out_dir = Path(args.out_dir).resolve()
+    out_dir = resolve_out_dir(char, args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     exprs = char["expressions"]
     tips = {**DEFAULT_TIPS, **(char.get("tips") or {})}
@@ -703,13 +751,14 @@ def cmd_prompts(args):
     for sp in plan:
         n = len((out_dir / sp["prompt"]).read_text(encoding="utf-8"))
         print(f"  图{sp['step']}  {sp['prompt']:<22} {sp['aspect']:<4} 建议 {sp['w']}×{sp['h']}  {n} 字  ← {sp['note']}")
-    print("\n接下来：用豆包电脑版内置生图按 图0→图5 顺序生成，存成 " + " / ".join(RAW_FILES[i] for i in range(6)))
+    print("\n接下来：按 图0→图5 顺序生图（豆包电脑版默认用内置生图 Seedream 5.5），存成 " + " / ".join(RAW_FILES[i] for i in range(6)))
     print("图1~图5 的参考图都用 图0 生成后返回的那条图片 URL。")
 
 
 def cmd_build(args):
+    require_deps()
     char = load_char(args.char)
-    out_dir = Path(args.out_dir).resolve()
+    out_dir = resolve_out_dir(char, args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "gif").mkdir(exist_ok=True)
     exprs = char["expressions"]
@@ -718,7 +767,7 @@ def cmd_build(args):
 
     missing = [RAW_FILES[i] for i in range(1, 6) if not (out_dir / RAW_FILES[i]).exists()]
     if missing:
-        sys.exit("ERROR: 缺生图原图：" + "、".join(missing) + "\n请先把豆包电脑版生成的 6 张图按 _img0.png ~ _img5_tips.png 存进 run 目录。")
+        sys.exit("ERROR: 缺生图原图：" + "、".join(missing) + "\n请先把 6 张生图结果按 _img0.png ~ _img5_tips.png 存进 run 目录。")
     f0 = out_dir / "_img0.png"
     if f0.exists():
         ok, msg = check_img0(f0)
@@ -746,22 +795,27 @@ def cmd_build(args):
 
 
 def cmd_verify(args):
+    require_deps()
     out_dir = Path(args.out_dir).resolve()
     ok = verify_outputs(out_dir)
     sys.exit(0 if ok else 1)
 
 
 def main():
-    ap = argparse.ArgumentParser(description="emoji-worker · 微信动态表情包流水线（Seedream 5.5 / 豆包电脑版版）")
+    ap = argparse.ArgumentParser(description="doubao-emojigo（表情工坊）· 微信动态表情包流水线（默认豆包电脑版 Seedream 5.5）")
     sub = ap.add_subparsers(dest="cmd", required=True)
+
+    p = sub.add_parser("check", help="检查 Python / Pillow / numpy 是否就绪")
+    p.set_defaults(func=cmd_check)
+
     p = sub.add_parser("prompts", help="输出 6 份生图提示词 + gen_plan.json")
     p.add_argument("--char", required=True, help="角色配置 char.json 路径")
-    p.add_argument("--out-dir", required=True, help="本次 run 的输出目录")
+    p.add_argument("--out-dir", default=None, help="run 输出目录（省略则默认 ./emoji-output/<char_id>/）")
     p.set_defaults(func=cmd_prompts)
 
     p = sub.add_parser("build", help="读 _img0~_img5 原图 → 全部后处理 + 验收")
     p.add_argument("--char", required=True)
-    p.add_argument("--out-dir", required=True)
+    p.add_argument("--out-dir", default=None, help="run 输出目录（省略则默认 ./emoji-output/<char_id>/）")
     p.add_argument("--dur", type=int, default=200, help="GIF 帧间隔 ms（默认 200）")
     p.add_argument("--no-zip", action="store_true")
     p.set_defaults(func=cmd_build)

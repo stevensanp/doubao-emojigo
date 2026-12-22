@@ -1,8 +1,20 @@
-# emoji-worker（表情工坊）· 微信动态表情包流水线（Seedream 5.5 / 豆包电脑版）
+# doubao-emojigo（表情工坊）· 微信动态表情包流水线（Seedream 5.5 / 豆包电脑版）
 
 一套 24 个动态表情（240×240、3 帧 GIF、纯白底、≤60KB），只用 **6 张图** 生成：一张干净定妆照做唯一形象基准，一张 2×2 定妆照抠出封面 / 图标 / 12 张横幅，三张 **4 行 × 6 列** 宫格（每张 8 个表情 × 3 帧），一张 2:1 赞赏合图。生图交给豆包电脑版内置生图（Seedream 5.5），本地脚本负责提示词、切片、抠图、总览页、上传文案与验收报告。
 
 ![24 个表情总览](examples/output/new-years-eve/_suite24_overview.png)
+
+## 怎么用（一句话）
+
+在豆包电脑版里对 AI 说：
+
+> 用 doubao-emojigo 做一套 数学老师 的表情包
+
+Agent 会自己策划角色与 24 个表情 → 生成 6 份提示词 → 用**豆包电脑版内置生图（Seedream 5.5，默认，不用指定模型）**出 6 张图 → 本地切片/抠图/验收 → 把整套成品放到 `emoji-output/<char_id>/`（用户指定了目录就放到指定目录）。
+
+**生图通道说明**：本 skill 默认走豆包电脑版内置生图 Seedream 5.5，用户不需要指定生图模型；如果在 WorkBuddy 等没有 Seedream 5.5 的宿主上安装使用，skill 会先让用户指定可用的生图模型/工具（需支持 1:1 ≥1500²、3:2 ≥1872×1248、2:1 ≥1872×936 且支持参考图 URL），其余流程与本地脚本完全一致。
+
+**依赖**：只需要 Python 3 + Pillow + numpy（不需要 Node.js、不需要 API key）；开始前跑 `python scripts/pipeline.py check` 自检。
 
 ## 为什么是 6 张图 / 4×6 宫格
 
@@ -32,13 +44,16 @@
 
 ## 快速开始
 
-依赖：Python 3 + `Pillow` + `numpy`。
+依赖：Python 3 + `Pillow` + `numpy`（不需要 Node.js）。
 
 ```bash
-# 1) 用示例角色生成 6 份提示词
+# 0) 环境自检（Python / Pillow / numpy）
+python scripts/pipeline.py check
+
+# 1) 用示例角色生成 6 份提示词（--out-dir 省略时默认 ./emoji-output/<char_id>/）
 python scripts/pipeline.py prompts --char examples/chars/new-years-eve.json --out-dir runs/new-years-eve
 
-# 2) 在豆包电脑版里用内置生图（Seedream 5.5）按 图0→图5 生成
+# 2) 按 图0→图5 生图（豆包电脑版默认用内置生图 Seedream 5.5；其他宿主由用户指定模型）
 #    宽高见 runs/new-years-eve/gen_plan.json；图1~图5 的参考图都用 图0 的图片 URL
 #    生成后把 6 张图下载到 runs/new-years-eve/，文件名：
 #    _img0.png _img1.png _img2_gridA.png _img3_gridB.png _img4_gridC.png _img5_tips.png
@@ -53,9 +68,9 @@ python scripts/pipeline.py verify --out-dir runs/new-years-eve
 ## 目录结构
 
 ```
-emoji-worker/
+doubao-emojigo/
 ├── SKILL.md                       # 给 AI Agent 的操作手册（Skill 定义）
-├── scripts/pipeline.py            # prompts / build / verify 三个子命令
+├── scripts/pipeline.py            # check / prompts / build / verify 四个子命令
 ├── references/
 │   ├── char-schema.md             # char.json 字段与写法
 │   ├── seedream-notes.md          # 豆包内置生图分辨率实测、提示词避坑、额度说明
