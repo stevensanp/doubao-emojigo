@@ -13,6 +13,7 @@
 依赖只有 Python 3 + Pillow + numpy（不需要 Node.js）。
 子命令：
   check    检查本机 Python / Pillow / numpy 是否就绪
+  topics   查看默认选题池（assets/topic_pool.json，时令节日优先 + 类别轮换）/ --use <id> 标记已用
   prompts  输出 6 份生图提示词 + gen_plan.json（每张图的宽高建议、参考图、保存文件名）
   build    读取 _img0.._img5 原图 → 本地后处理 → 上传填写内容.txt → 总览页 → zip → 验收报告
   verify   只跑验收检查
@@ -29,6 +30,8 @@ import json
 import re
 import sys
 import zipfile
+from collections import Counter
+from datetime import date
 from pathlib import Path
 
 # Pillow / numpy 延迟容错：缺依赖时 `check` 仍能运行并给出安装提示
@@ -48,6 +51,7 @@ except Exception:
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+POOL_PATH = ROOT / "assets" / "topic_pool.json"
 
 # ═══ 常量 ═══
 SCREEN_DEFS = {
@@ -715,6 +719,68 @@ def require_deps():
         )
 
 
+def cmd_topics(args):
+    """选题池：列出可用选题（时令节日优先 + 类别轮换），或 --use <id> 标记已用。"""
+    if not POOL_PATH.exists():
+        sys.exit(f"ERROR: 选题池不存在 {POOL_PATH}")
+    pool = json.loads(POOL_PATH.read_text(encoding="utf-8"))
+    topics = pool.get("topics") or []
+    if args.use:
+        t = next((x for x in topics if x.get("id") == args.use), None)
+        if not t:
+            sys.exit(f"ERROR: 选题不存在：{args.use}")
+        t["status"] = "used"
+        t["used_at"] = (args.date or date.today().isoformat())
+        POOL_PATH.write_text(json.dumps(pool, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"已标记已用：{t['id']} {t['title']}（{t['char_id']}） used_at={t['used_at']}")
+        return
+
+    today = date.fromisoformat(args.date) if args.date else date.today()
+    md = today.strftime("%m-%d")
+
+    def in_window(t):
+        w = t.get("window")
+        if not w or len(w) != 2:
+            return False
+        a, b = w
+        return (a <= md <= b) if a <= b else (md >= a or md <= b)
+
+    pending = [x for x in topics if x.get("status", "pending") == "pending"]
+    if args.category:
+        pending = [x for x in pending if x.get("category") == args.category]
+    inwin = [x for x in pending if in_window(x)]
+    rest = [x for x in pending if x not in inwin]
+    rot = pool.get("category_rotation") or []
+    used_cnt = Counter(x.get("category") for x in topics if x.get("status") == "used")
+
+    def rank(t):
+        c = t.get("category", "")
+        return (used_cnt.get(c, 0), rot.index(c) if c in rot else len(rot), t.get("id", ""))
+
+    rest.sort(key=rank)
+    shown = inwin + rest
+    if args.limit and args.limit > 0:
+        shown = shown[: args.limit]
+    if args.json:
+        print(json.dumps(shown, ensure_ascii=False, indent=1))
+        return
+    cnt = Counter(x.get("category") for x in topics if x.get("status", "pending") == "pending")
+    print(f"选题池（{today.isoformat()}）：共 {len(topics)} 条，待做 {sum(cnt.values())} 条 —— "
+          + "、".join(f"{c}{n}" for c, n in cnt.most_common()))
+    if not shown:
+        print("没有可用选题：请翻新选题池，或直接让用户给一个主题。")
+        return
+    for i, t in enumerate(shown, 1):
+        win = f" [{t['window'][0]}~{t['window'][1]}]" if t.get("window") else ""
+        tag = "★时令" if in_window(t) else "  "
+        print(f"{i:>2}. {tag} {t['id']:<7} {t['category']:<4} {t['title']}（{t['char_id']}）{win}")
+        print(f"      角色：{t.get('character', '')}")
+        print(f"      角度：{t.get('angle', '')}   种子：{' / '.join(t.get('seeds') or [])}")
+    first = shown[0]
+    print(f"\n推荐第 1 条：{first['id']}「{first['title']}」（{first['char_id']}）。"
+          f"整套跑完 12/12 PASS 后执行：python scripts/pipeline.py topics --use {first['id']}")
+
+
 def cmd_check(args):
     import platform
     print("Python", platform.python_version(), "|", platform.system())
@@ -807,6 +873,14 @@ def main():
 
     p = sub.add_parser("check", help="检查 Python / Pillow / numpy 是否就绪")
     p.set_defaults(func=cmd_check)
+
+    p = sub.add_parser("topics", help="查看默认选题池（时令节日优先 + 类别轮换）或 --use <id> 标记已用")
+    p.add_argument("--date", default=None, help="按指定日期（YYYY-MM-DD）排时令题，默认今天")
+    p.add_argument("--category", default=None, help="只看某个类别：节日 / 职业 / 校园 / 生活 / 恋人角色")
+    p.add_argument("--limit", type=int, default=8, help="列出前 N 条（默认 8，0=全部）")
+    p.add_argument("--json", action="store_true", help="输出 JSON")
+    p.add_argument("--use", default=None, help="把某条选题标记为 used（整套验收 PASS 后再调）")
+    p.set_defaults(func=cmd_topics)
 
     p = sub.add_parser("prompts", help="输出 6 份生图提示词 + gen_plan.json")
     p.add_argument("--char", required=True, help="角色配置 char.json 路径")

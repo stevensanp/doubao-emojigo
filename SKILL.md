@@ -1,6 +1,6 @@
 ---
 name: doubao-emojigo
-description: 表情工坊（doubao-emojigo）——微信动态表情包流水线（默认用豆包电脑版内置生图 Seedream 5.5）：用户说一句「用 doubao-emojigo 做一套 XX 主题的表情包」，Agent 自行策划角色与 24 个动态表情，只用 6 张图完成——图0 干净半身定妆照（1:1，全套唯一形象基准）、图1 2×2 定妆照（1:1，绿幕抠出 cover/icon 与 12 张 750×400 横幅）、图2/图3/图4 三张 4 行×6 列宫格（3:2，每张 8 个表情 × 3 帧）、图5 2:1 赞赏合图（tip_guide 750×560 / tip_thanks 750×750）；本地脚本负责角色配置校验、生成 6 份生图提示词、把宫格切片成 24 个 ≤60KB 的 GIF、绿幕抠图、总览图/预览页、上传填写内容.txt 与 zip 上传包并产出 12 项验收报告。当用户提到「doubao-emojigo / 表情工坊 / 做一套 XX 表情包 / 跑表情包流水线 / 微信表情包 / 动态表情包 / 表情包上传包」时使用。在豆包电脑版里默认用内置生图 Seedream 5.5，无需指定模型；在 WorkBuddy 等没有 Seedream 5.5 的宿主里，先让用户指定可用的生图模型。
+description: 表情工坊（doubao-emojigo）——微信动态表情包流水线（默认用豆包电脑版内置生图 Seedream 5.5，自带 85 条默认选题池）：用户说一句「用 doubao-emojigo 做一套 XX 主题的表情包」，Agent 自行策划角色与 24 个动态表情（没给主题时从默认选题池按时令节日优先 + 类别轮换自动选一条），只用 6 张图完成——图0 干净半身定妆照（1:1，全套唯一形象基准）、图1 2×2 定妆照（1:1，绿幕抠出 cover/icon 与 12 张 750×400 横幅）、图2/图3/图4 三张 4 行×6 列宫格（3:2，每张 8 个表情 × 3 帧）、图5 2:1 赞赏合图（tip_guide 750×560 / tip_thanks 750×750）；本地脚本负责角色配置校验、生成 6 份生图提示词、把宫格切片成 24 个 ≤60KB 的 GIF、绿幕抠图、总览图/预览页、上传填写内容.txt 与 zip 上传包并产出 12 项验收报告。当用户提到「doubao-emojigo / 表情工坊 / 做一套 XX 表情包 / 今天做什么表情包 / 跑表情包流水线 / 微信表情包 / 动态表情包 / 表情包上传包」时使用。在豆包电脑版里默认用内置生图 Seedream 5.5，无需指定模型；在 WorkBuddy 等没有 Seedream 5.5 的宿主里，先让用户指定可用的生图模型。
 ---
 
 # doubao-emojigo（表情工坊）· 微信动态表情包流水线
@@ -31,7 +31,8 @@ description: 表情工坊（doubao-emojigo）——微信动态表情包流水�
 - **用户指定了目录**（如「放到 D:\我的表情\数学老师」）：`--out-dir` 就用该目录，其余不变。
 
 ## 目录
-- `scripts/pipeline.py`：`check` / `prompts` / `build` / `verify`。
+- `scripts/pipeline.py`：`check` / `topics` / `prompts` / `build` / `verify`。
+- `assets/topic_pool.json`：**默认选题池**（85 条：节日 23 / 职业 24 / 校园 10 / 生活 10 / 恋人角色 18；含 5 个语气种子、节日窗口、used 状态）。用户没给主题时从这里选，用 `python scripts/pipeline.py topics` 查看推荐。
 - `references/char-schema.md`：**写角色配置前读**——`char.json` 字段、24 个表情的写法、校验规则、策划经验。
 - `references/seedream-notes.md`：**生图前读**——豆包内置生图分辨率实测、参考图用法、提示词避坑、绿幕特性、免费额度。
 - `references/upload-spec.md`：**验收/交付前读**——平台规格表、上传对照、提交前人工确认项。
@@ -40,7 +41,10 @@ description: 表情工坊（doubao-emojigo）——微信动态表情包流水�
 
 ## 工作流
 
-0. **策划并写 `char.json`**（用户只给主题，如「数学老师」时由 Agent 自己完成，不要反问一堆问题）：定 `char_id`（英文小写短横线，如 `math-teacher`）、`name`（中文套件名）；照 `references/char-schema.md` 写 `char_desc_clean`（**纯外观**，无动作词/手持道具词，结尾带「角色配色不含任何绿色」）、`tips`、`upload`、正好 24 个 `expressions`（紧贴主题场景，`text` 1–4 个汉字不重复，`frames` 用 `→` 分 4 段：起始→过程→高潮→回弹，`text_motion` 三选一）。把 `char.json` 写到输出目录。
+0. **选题 + 写 `char.json`**：
+   - 用户直接给了主题（如「数学老师」）→ 忽略选题池，按用户主题做（`char_id` 取英文短横线，如 `math-teacher`）。
+   - 用户没给主题 → 运行 `python scripts/pipeline.py topics`，取推荐的**第 1 条**（当天在节日窗口内的时令题优先；否则按「节日→职业→校园→生活→恋人角色」轮换，优先 used 最少的类别），读它的 `character`（外观）/ `angle`（角度）/ `seeds`（语气词）展开；`seeds` 只定语气场景，严禁照抄凑数。整套验收 12/12 PASS 后再执行 `python scripts/pipeline.py topics --use <id>` 标记已用（失败不标）。
+   - 照 `references/char-schema.md` 写 `char.json`：`char_desc_clean`（**纯外观**，无动作词/手持道具词，结尾带「角色配色不含任何绿色」）、`tips`、`upload`、正好 24 个 `expressions`（紧贴主题场景，`text` 1–4 个汉字不重复，`frames` 用 `→` 分 4 段：起始→过程→高潮→回弹，`text_motion` 三选一）。写到输出目录 `char.json`。
 1. **环境自检**：`python scripts/pipeline.py check`；按上面「环境依赖」处理。
 2. **生成 6 份提示词**：`python scripts/pipeline.py prompts --char <out_dir>/char.json --out-dir <out_dir>`。产出 `prompt_0_img0.txt` … `prompt_5_tips.txt` + `gen_plan.json`（每张图的宽高建议、参考图、保存文件名）。提示词原文照传，不要缩写。
 3. **逐张生图**：顺序固定 **图0 → 图1 → 图2 → 图3 → 图4 → 图5**。图0 纯文生图、不带参考图；**图1–图5 的参考图都用图0 返回的图片 URL**。每张生成后下载到 `<out_dir>/`，文件名严格用 `gen_plan.json` 里的：`_img0.png` `_img1.png` `_img2_gridA.png` `_img3_gridB.png` `_img4_gridC.png` `_img5_tips.png`。（豆包电脑版默认 Seedream 5.5；其他宿主先问用户用哪个模型。）

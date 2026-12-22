@@ -1,0 +1,1645 @@
+{
+ "version": "2.0",
+ "name": "doubao-emojigo 默认选题池",
+ "description": "微信动态表情包选题池：每条只是「选题种子」（角色外观 + 切入角度 + 5 个语气词），由 Agent 按 references/char-schema.md 展开成 24 个表情的 char.json。",
+ "category_rotation": [
+  "节日",
+  "职业",
+  "校园",
+  "生活",
+  "恋人角色"
+ ],
+ "rules": {
+  "user_first": "用户直接指定了主题（如「数学老师」）时忽略选题池，按用户主题做；用户没给主题才从池子里选。",
+  "one_per_set": "每套只取 1 条；整套流水线跑成功（验收 12/12 PASS）后才执行 `pipeline.py topics --use <id>` 把该条标成 used；失败不标，下次可重试。",
+  "priority": "① 当天日期落在 window 内的节日题优先；② 没有时令题时按 category_rotation 轮换（优先 used 数最少的类别），同类按 id 顺序；③ 某类耗尽自动跳过；④ 节日题只在窗口内排，过季不补。",
+  "expand": "seeds 只用来定语气与场景，严禁照抄凑数；24 条 expressions 必须紧贴 angle 展开。",
+  "no_green": "角色毛色、衣服、配饰一律禁绿色系（图1 是绿幕抠图，绿色会被抠掉）。可用米白/橘/粉/棕/黄/蓝/紫/红/灰。某题实在必须绿色，切 screen=blue 并人工确认。",
+  "single_char": "单角色人设，不做双人 CP（图0 是单角色半身基准，两个角色同格会破坏一致性）。",
+  "avoid_repeat": "同题材换物种 + 换场景才算新题；excluded 里的已发布角色不要重复造。"
+ },
+ "excluded": [
+  "青蛙打工人（frog-worker）",
+  "章鱼程序员（octo-coder）",
+  "外卖小黄（waimai-rider）",
+  "月兔送福（moon-rabbit）",
+  "语文老师（chinese-teacher）"
+ ],
+ "topics": [
+  {
+   "id": "job-01",
+   "category": "职业",
+   "title": "急诊科医生",
+   "char_id": "er-doctor",
+   "character": "圆脸白色小熊，白大褂，脖子上挂蓝色听诊器，胸前别工牌，淡粉腮红，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "急诊室的忙乱与冷幽默：值夜班、半夜被叫醒、连台抢救、写病历、终于下班",
+   "seeds": [
+    "值夜班",
+    "别慌",
+    "抢救中",
+    "再看一个",
+    "交班啦"
+   ],
+   "status": "used",
+   "used_at": "2026-11-18",
+   "claimed_at": "2026-11-18T05:08:59.386467",
+   "claim_seq": 1,
+   "run_dir": "tracks/emoji/wechat/er-doctor"
+  },
+  {
+   "id": "job-02",
+   "category": "职业",
+   "title": "牙医",
+   "char_id": "dentist",
+   "character": "奶油色小仓鼠，圆滚滚，戴额头反光小圆镜，白大褂，举一把小口镜，浅棕腮红，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "看牙的紧张感：张嘴、怕疼、发现蛀牙、拔不拔、漱口",
+   "seeds": [
+    "张大嘴",
+    "别怕",
+    "有蛀牙",
+    "拔不拔",
+    "漱口啦"
+   ],
+   "status": "used",
+   "used_at": "2026-11-20",
+   "claimed_at": "2026-11-20T05:06:53.790895",
+   "claim_seq": 3,
+   "run_dir": "tracks/emoji/wechat/dentist"
+  },
+  {
+   "id": "job-03",
+   "category": "职业",
+   "title": "护士",
+   "char_id": "nurse",
+   "character": "粉色小猪，粉白护士服，戴小护士帽，端一个浅蓝托盘，圆眼睛，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "病房里的日常：打针、量体温、换药、病人乱跑、交班",
+   "seeds": [
+    "打针了",
+    "量体温",
+    "别乱跑",
+    "换药啦",
+    "交班"
+   ],
+   "status": "used",
+   "used_at": "2026-11-23",
+   "claimed_at": "2026-11-23T05:06:59.411286",
+   "claim_seq": 5,
+   "run_dir": "tracks/emoji/wechat/nurse"
+  },
+  {
+   "id": "job-04",
+   "category": "职业",
+   "title": "咖啡师",
+   "char_id": "barista",
+   "character": "焦糖色小柴犬，深棕围裙，卷起袖子，手握银色奶缸，笑眯眯，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "吧台内外：点单、拉花、续杯、手抖、打烊",
+   "seeds": [
+    "来杯拿铁",
+    "加冰",
+    "拉花翻车",
+    "续杯吗",
+    "打烊了"
+   ],
+   "status": "used",
+   "used_at": "2026-11-25",
+   "claimed_at": "2026-11-25T05:04:57.056036",
+   "claim_seq": 7,
+   "run_dir": "tracks/emoji/wechat/barista"
+  },
+  {
+   "id": "job-05",
+   "category": "职业",
+   "title": "厨师",
+   "char_id": "chef",
+   "character": "姜黄色小鸭，戴白色高厨师帽，白围裙，握一把小木勺，圆胖脸，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "后厨节奏：开火、颠勺、尝味、出锅、催单",
+   "seeds": [
+    "开火",
+    "颠勺",
+    "尝一口",
+    "出锅啦",
+    "催单了"
+   ],
+   "status": "used",
+   "used_at": "2026-11-27",
+   "claimed_at": "2026-11-27T05:06:42.184402",
+   "claim_seq": 9,
+   "run_dir": "tracks/emoji/wechat/chef"
+  },
+  {
+   "id": "job-06",
+   "category": "职业",
+   "title": "理发师",
+   "char_id": "hairdresser",
+   "character": "浅紫色小刺猬，刺修成圆钝造型，深灰围布披肩，手拿银色剪刀和梳子，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "剪发名场面：剪多少、就一点点、刘海没了、办卡吗、照镜子",
+   "seeds": [
+    "剪多少",
+    "就一点点",
+    "刘海呢",
+    "办卡吗",
+    "照镜子"
+   ],
+   "status": "used",
+   "used_at": "2026-11-29",
+   "claimed_at": "2026-11-29T05:15:59.012676",
+   "claim_seq": 11,
+   "run_dir": "tracks/emoji/wechat/hairdresser"
+  },
+  {
+   "id": "job-07",
+   "category": "职业",
+   "title": "快递站老板",
+   "char_id": "parcel-boss",
+   "character": "灰棕色小浣熊，深色马甲，挂一串钥匙，手拿扫码枪和胶带，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "驿站爆仓：取件码、找货架、扫码、丢件、又到一车",
+   "seeds": [
+    "取件码",
+    "三排货架",
+    "扫一下",
+    "找不到了",
+    "又爆仓"
+   ],
+   "status": "used",
+   "used_at": "2026-12-01",
+   "claimed_at": "2026-12-01T05:07:59.439386",
+   "claim_seq": 13,
+   "run_dir": "tracks/emoji/wechat/parcel-boss"
+  },
+  {
+   "id": "job-08",
+   "category": "职业",
+   "title": "客服",
+   "char_id": "cs-agent",
+   "character": "米白色小海豹，戴头戴式耳麦，面前一台浅蓝小屏，永远微笑，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "标准话术与真实心情：亲、稍等、已反馈、给您催、下班秒变脸",
+   "seeds": [
+    "亲",
+    "在的呢",
+    "稍等哦",
+    "已反馈",
+    "给您催"
+   ],
+   "status": "used",
+   "used_at": "2026-12-03",
+   "claimed_at": "2026-12-03T05:06:58.340127",
+   "claim_seq": 15,
+   "run_dir": "tracks/emoji/wechat/cs-agent"
+  },
+  {
+   "id": "job-09",
+   "category": "职业",
+   "title": "会计",
+   "char_id": "accountant",
+   "character": "浅灰色小猫，黑圆框眼镜，抱着一叠票据，腋下夹计算器，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "月底地狱：报销、发票、对不上、贴票、结账",
+   "seeds": [
+    "报销单",
+    "发票呢",
+    "对不上",
+    "贴票",
+    "月底了"
+   ],
+   "status": "used",
+   "used_at": "2026-12-05",
+   "claimed_at": "2026-12-05T05:07:25.289133",
+   "claim_seq": 17,
+   "run_dir": "tracks/emoji/wechat/accountant"
+  },
+  {
+   "id": "job-10",
+   "category": "职业",
+   "title": "律师",
+   "char_id": "lawyer",
+   "character": "深蓝色小企鹅，白衬衫配深色西装，夹一本棕色卷宗，严肃圆眼，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "法庭与合同：证据、异议、按合同、签这里、胜诉",
+   "seeds": [
+    "有证据吗",
+    "我异议",
+    "按合同",
+    "签这里",
+    "胜诉啦"
+   ],
+   "status": "used",
+   "used_at": "2026-12-07",
+   "claimed_at": "2026-12-07T05:07:01.971990",
+   "claim_seq": 19,
+   "run_dir": "tracks/emoji/wechat/lawyer"
+  },
+  {
+   "id": "job-11",
+   "category": "职业",
+   "title": "健身教练",
+   "char_id": "coach",
+   "character": "橘色小老虎，黑条纹，橘白运动背心，脖挂银色哨子，握小哑铃，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "撸铁现场：再来一组、最后五个、深蹲、别偷懒、拉伸",
+   "seeds": [
+    "再来一组",
+    "最后五个",
+    "深蹲",
+    "别偷懒",
+    "拉伸啦"
+   ],
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "job-12",
+   "category": "职业",
+   "title": "摄影师",
+   "char_id": "photographer",
+   "character": "奶白色小绵羊，卷毛，挂一台深灰相机，背相机包，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "拍照全过程：看镜头、别眨眼、再来一张、逆光、修好了",
+   "seeds": [
+    "看镜头",
+    "别眨眼",
+    "再来一张",
+    "逆光了",
+    "修好啦"
+   ],
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "job-13",
+   "category": "职业",
+   "title": "宠物医生",
+   "char_id": "vet",
+   "character": "浅蓝灰色小象，白大褂，耳朵大大，手拿小体温计，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "给毛孩子看病：抱紧、打疫苗、别舔、称体重、真乖",
+   "seeds": [
+    "抱紧了",
+    "打疫苗",
+    "别舔",
+    "称体重",
+    "真乖"
+   ],
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "job-14",
+   "category": "职业",
+   "title": "带货主播",
+   "char_id": "streamer",
+   "character": "奶黄色小鸡，头戴耳麦，面前一支补光灯，举着粉色小样品，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "直播间话术：开播、点点关注、上链接、家人们、下播",
+   "seeds": [
+    "开播了",
+    "点关注",
+    "上链接",
+    "家人们",
+    "下播啦"
+   ],
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "job-15",
+   "category": "职业",
+   "title": "出租车司机",
+   "char_id": "taxi-driver",
+   "character": "灰蓝色小犀牛，戴深蓝鸭舌帽，手搭方向盘，车窗后探出半身，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "路上的碎碎念：去哪儿、堵车、绕一下、到了、给个好评",
+   "seeds": [
+    "去哪儿",
+    "又堵了",
+    "绕一下",
+    "到了啊",
+    "给好评"
+   ],
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "job-16",
+   "category": "职业",
+   "title": "图书管理员",
+   "char_id": "librarian",
+   "character": "米白色小猫头鹰，大圆眼，黑圆框眼镜，抱一摞书，举小声牌，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "安静规则：嘘、还书、逾期、别折角、闭馆",
+   "seeds": [
+    "嘘",
+    "还书啦",
+    "逾期了",
+    "别折角",
+    "闭馆咯"
+   ],
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "job-17",
+   "category": "职业",
+   "title": "搬家师傅",
+   "char_id": "mover",
+   "character": "浅褐色小牛，土黄工装，戴白手套，扛一只棕色纸箱，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "搬家现场：几楼、有电梯吗、抬一下、加钱、搬完了",
+   "seeds": [
+    "几楼啊",
+    "有电梯吗",
+    "抬一下",
+    "这个加钱",
+    "搬完了"
+   ],
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "job-18",
+   "category": "职业",
+   "title": "美甲师",
+   "char_id": "nail-artist",
+   "character": "粉橘色小水獭，围浅粉围裙，手握细头小刷子，面前一排彩色甲油瓶（不含绿色），2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "做指甲：选色、别动、烤一下、掉钻了、好看吗",
+   "seeds": [
+    "选个色",
+    "别动哦",
+    "烤一下",
+    "掉钻了",
+    "好看吗"
+   ],
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "job-19",
+   "category": "职业",
+   "title": "保安大叔",
+   "char_id": "guard",
+   "character": "灰棕色小獾，深蓝保安帽，别对讲机，手拿登记本，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "门口那点事：登记、访客、这边不能停、巡逻、换班",
+   "seeds": [
+    "登记一下",
+    "找谁",
+    "这边停",
+    "巡逻中",
+    "换班啦"
+   ],
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "job-20",
+   "category": "职业",
+   "title": "导游",
+   "char_id": "tour-guide",
+   "character": "珊瑚粉小火烈鸟，长脖子，斜挎小包，举一面红色小旗，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "带团：跟上、集合、拍照点、自由活动、别掉队",
+   "seeds": [
+    "跟上",
+    "集合啦",
+    "拍照点",
+    "自由活动",
+    "别掉队"
+   ],
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "job-21",
+   "category": "职业",
+   "title": "水果摊主",
+   "char_id": "fruit-seller",
+   "character": "浅棕色小猴，米白围裙，手托红苹果，身后是橘子和香蕉（无绿色瓜果），2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "挑水果：尝一个、刚到的、便宜点、我帮你挑、称好了",
+   "seeds": [
+    "尝一个",
+    "刚到的",
+    "便宜点",
+    "帮你挑",
+    "称好了"
+   ],
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "job-22",
+   "category": "职业",
+   "title": "幼儿园保育员",
+   "char_id": "preschool",
+   "character": "淡黄色小鹿，小圆角，浅粉围裙，手拿小毛巾，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "带娃日常：排排队、洗手、午睡、别抢、放学啦",
+   "seeds": [
+    "排排队",
+    "洗洗手",
+    "午睡啦",
+    "别抢哦",
+    "放学咯"
+   ],
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "job-23",
+   "category": "职业",
+   "title": "装修师傅",
+   "char_id": "decorator",
+   "character": "土黄色小土拨鼠，戴白色安全帽，挂卷尺，手拿小滚筒刷，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "工地节奏：量一下、砸墙、停工、补个漆、验收",
+   "seeds": [
+    "量一下",
+    "砸墙吗",
+    "停工了",
+    "补个漆",
+    "验收啦"
+   ],
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "job-24",
+   "category": "职业",
+   "title": "银行柜员",
+   "char_id": "bank-teller",
+   "character": "浅紫灰小考拉，圆耳朵，深蓝马甲，别工牌，面前一叠单据，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "柜台窗口：取号、带身份证、签这里、输密码、下一位",
+   "seeds": [
+    "先取号",
+    "带证件",
+    "签这里",
+    "输密码",
+    "下一位"
+   ],
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "fes-01",
+   "category": "节日",
+   "title": "元旦",
+   "char_id": "new-year-day",
+   "character": "暖橘色小猫，红围巾，抱一只金色小闹钟，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "新年第一天的仪式感：新年好、立目标、又一年、放假啦",
+   "seeds": [
+    "新年好",
+    "立个flag",
+    "又一年",
+    "放假啦",
+    "从头来"
+   ],
+   "window": [
+    "01-01",
+    "01-05"
+   ],
+   "calendar": "solar",
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "fes-02",
+   "category": "节日",
+   "title": "腊八",
+   "char_id": "laba",
+   "character": "奶白色小仓鼠，捧一碗冒热气的杂粮粥，系红色小围裙，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "年味起点：喝粥、热乎的、加红枣、腊八了",
+   "seeds": [
+    "喝碗粥",
+    "热乎的",
+    "加红枣",
+    "腊八啦",
+    "年味起"
+   ],
+   "window": [
+    "01-05",
+    "01-25"
+   ],
+   "calendar": "lunar",
+   "lunar_note": "腊月初八",
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "fes-03",
+   "category": "节日",
+   "title": "小年",
+   "char_id": "xiaonian",
+   "character": "米白色小猫，戴红头巾，手拿糖瓜和小扫帚，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "扫房祭灶：大扫除、糖瓜、贴窗花、要过年了",
+   "seeds": [
+    "扫房啦",
+    "糖瓜粘",
+    "贴窗花",
+    "灶王爷",
+    "要过年"
+   ],
+   "window": [
+    "01-15",
+    "02-12"
+   ],
+   "calendar": "lunar",
+   "lunar_note": "腊月廿三/廿四",
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "fes-04",
+   "category": "节日",
+   "title": "春节",
+   "char_id": "spring-festival",
+   "character": "大红色小狮子（舞狮头造型），金边鬃毛，抱一叠红包，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "过年名场面：拜年、发红包、压岁钱、被问工资、初几走亲戚",
+   "seeds": [
+    "过年好",
+    "发红包",
+    "压岁钱",
+    "拜年啦",
+    "别问工资"
+   ],
+   "window": [
+    "01-20",
+    "02-25"
+   ],
+   "calendar": "lunar",
+   "lunar_note": "正月初一，window 覆盖前后",
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "fes-05",
+   "category": "节日",
+   "title": "情人节",
+   "char_id": "valentine",
+   "character": "粉橘色小熊，捧一盒心形巧克力，头上别粉色纸玫瑰（无绿叶），2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "2·14 送礼现场：给我的吗、送你花、一起过、别加班",
+   "seeds": [
+    "给我的吗",
+    "送你花",
+    "一起过",
+    "别加班",
+    "抱一下"
+   ],
+   "window": [
+    "02-08",
+    "02-15"
+   ],
+   "calendar": "solar",
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "fes-06",
+   "category": "节日",
+   "title": "元宵",
+   "char_id": "lantern",
+   "character": "白色小汤圆团子拟人，圆滚滚，画上小脸，头顶一只红灯笼，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "正月十五：吃汤圆、猜灯谜、看花灯、芝麻馅、团圆",
+   "seeds": [
+    "吃汤圆",
+    "猜灯谜",
+    "看花灯",
+    "芝麻馅",
+    "团圆啦"
+   ],
+   "window": [
+    "02-10",
+    "03-08"
+   ],
+   "calendar": "lunar",
+   "lunar_note": "正月十五",
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "fes-07",
+   "category": "节日",
+   "title": "妇女节",
+   "char_id": "womens-day",
+   "character": "玫红色小豹猫，深色小斑点，抱一束粉色纸花（无绿叶），戴小皇冠，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "今天我最大：放假半天、别送锅、女王节、买束花",
+   "seeds": [
+    "今天我最大",
+    "放半天",
+    "别送锅",
+    "女王节",
+    "买束花"
+   ],
+   "window": [
+    "03-03",
+    "03-09"
+   ],
+   "calendar": "solar",
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "fes-08",
+   "category": "节日",
+   "title": "愚人节",
+   "char_id": "april-fool",
+   "character": "橙色小丑鱼，戴红黄小丑帽，眼睛一大一小，手藏背后，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "整蛊与反整蛊：骗你的、真的假的、别信、整到了",
+   "seeds": [
+    "骗你的",
+    "真的假的",
+    "别信",
+    "整到你",
+    "哈哈"
+   ],
+   "window": [
+    "03-30",
+    "04-02"
+   ],
+   "calendar": "solar",
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "fes-09",
+   "category": "节日",
+   "title": "踏青",
+   "char_id": "spring-outing",
+   "character": "淡黄色小鸡，戴草编小帽，背红色小包袱，坐格纹野餐垫上，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "清时节令只做出游，不做祭扫：去踏青、带伞、野餐、花粉、回来了",
+   "seeds": [
+    "去踏青",
+    "带把伞",
+    "野餐啦",
+    "打喷嚏",
+    "回来了"
+   ],
+   "window": [
+    "04-01",
+    "04-08"
+   ],
+   "calendar": "solar",
+   "note": "清明祝福有忌讳，此条只做春游语境",
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "fes-10",
+   "category": "节日",
+   "title": "劳动节",
+   "char_id": "labor-day",
+   "character": "棕黄色小牛，蓝色背带工装，扛一把小扳手，躺平姿势，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "假期与调休：放五天、又调休、别调了、加班费、只想躺",
+   "seeds": [
+    "放五天",
+    "又调休",
+    "别调了",
+    "加班费",
+    "只想躺"
+   ],
+   "window": [
+    "04-28",
+    "05-06"
+   ],
+   "calendar": "solar",
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "fes-11",
+   "category": "节日",
+   "title": "母亲节",
+   "char_id": "mothers-day",
+   "character": "米白色小绵羊，卷毛，戴浅粉小披肩，抱一支粉色康乃馨纸花（无绿叶），2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "妈妈的口头禅：吃饭了吗、别熬夜、想你了、我挺好的",
+   "seeds": [
+    "吃饭了吗",
+    "别熬夜",
+    "想你了",
+    "我挺好的",
+    "妈"
+   ],
+   "window": [
+    "05-05",
+    "05-14"
+   ],
+   "calendar": "solar",
+   "lunar_note": "5 月第二个周日，window 覆盖",
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "fes-12",
+   "category": "节日",
+   "title": "520",
+   "char_id": "may520",
+   "character": "粉色小水獭，抱一颗大红爱心，眼睛亮晶晶，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "表白日：520、我喜欢你、答应吗、发个红包、在一起",
+   "seeds": [
+    "520",
+    "喜欢你",
+    "答应吗",
+    "发红包",
+    "在一起"
+   ],
+   "window": [
+    "05-15",
+    "05-21"
+   ],
+   "calendar": "solar",
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "fes-13",
+   "category": "节日",
+   "title": "六一",
+   "char_id": "childrens-day",
+   "character": "奶黄色小鸡，系红领巾，抱一颗彩色棒棒糖，脸颊圆红，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "大人也要过节：过节啦、要礼物、我三岁、别长大",
+   "seeds": [
+    "过节啦",
+    "要礼物",
+    "我三岁",
+    "别长大",
+    "吃糖吗"
+   ],
+   "window": [
+    "05-28",
+    "06-02"
+   ],
+   "calendar": "solar",
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "fes-14",
+   "category": "节日",
+   "title": "端午",
+   "char_id": "dragon-boat",
+   "character": "白色三角糯米小粽团子拟人，系红五彩绳，画上小脸，抱一支小桨，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "咸甜之争与假期：吃粽子、咸的甜的、划龙舟、系彩绳、放三天",
+   "seeds": [
+    "吃粽子",
+    "咸的甜的",
+    "划龙舟",
+    "系彩绳",
+    "放三天"
+   ],
+   "window": [
+    "05-25",
+    "06-28"
+   ],
+   "calendar": "lunar",
+   "lunar_note": "五月初五",
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "fes-15",
+   "category": "节日",
+   "title": "父亲节",
+   "char_id": "fathers-day",
+   "character": "深棕色小熊，戴暗红领带，端一只保温杯，表情不太自然，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "不善表达的爸：少抽点、我请客、别嘴硬、辛苦了",
+   "seeds": [
+    "爸",
+    "少抽点",
+    "我请客",
+    "别嘴硬",
+    "辛苦了"
+   ],
+   "window": [
+    "06-12",
+    "06-23"
+   ],
+   "calendar": "solar",
+   "lunar_note": "6 月第三个周日，window 覆盖",
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "fes-16",
+   "category": "节日",
+   "title": "七夕",
+   "char_id": "qixi",
+   "character": "淡紫色小喜鹊，圆翅膀，衔一条红丝带，站在小桥形状上，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "鹊桥相会：见一面、异地、送花、别迟到、想你了",
+   "seeds": [
+    "见一面",
+    "鹊桥",
+    "异地呀",
+    "送花啦",
+    "别迟到"
+   ],
+   "window": [
+    "08-01",
+    "08-28"
+   ],
+   "calendar": "lunar",
+   "lunar_note": "七月初七",
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "fes-17",
+   "category": "节日",
+   "title": "中秋",
+   "char_id": "mid-autumn",
+   "character": "金黄色小月饼拟人，圆饼身带花纹，画上小脸，抱一小枝黄色桂花，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "团圆与月饼：吃月饼、五仁、赏月、别加班、常回家",
+   "seeds": [
+    "吃月饼",
+    "五仁吗",
+    "赏月啦",
+    "别加班",
+    "团圆咯"
+   ],
+   "window": [
+    "09-10",
+    "10-10"
+   ],
+   "calendar": "lunar",
+   "lunar_note": "八月十五",
+   "note": "角色是月饼不是月兔，与已做的月兔送福明确区分",
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "fes-18",
+   "category": "节日",
+   "title": "国庆",
+   "char_id": "national-day",
+   "character": "大红色小灯笼拟人，金色穗子，画上小脸，背一只小旅行包，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "黄金周：放假啦、出去玩、高速堵、人从众、收心了",
+   "seeds": [
+    "放假啦",
+    "出去玩",
+    "高速堵",
+    "人从众",
+    "收心了"
+   ],
+   "window": [
+    "09-28",
+    "10-08"
+   ],
+   "calendar": "solar",
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "fes-19",
+   "category": "节日",
+   "title": "重阳",
+   "char_id": "chongyang",
+   "character": "米白色小刺猬，戴浅棕小圆帽，拄一根小木手杖，抱一盒糕点，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "陪伴长辈：登高、陪陪我、身体好、别累着、常回来",
+   "seeds": [
+    "去登高",
+    "陪陪我",
+    "身体好",
+    "别累着",
+    "常回来"
+   ],
+   "window": [
+    "10-08",
+    "10-31"
+   ],
+   "calendar": "lunar",
+   "lunar_note": "九月初九",
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "fes-20",
+   "category": "节日",
+   "title": "万圣节",
+   "char_id": "halloween",
+   "character": "橙色小南瓜拟人，戴紫色小巫帽，画上小脸，拎一只糖果桶，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "不给糖就捣蛋：不给糖、捣蛋、别吓我、变装、收糖啦",
+   "seeds": [
+    "不给糖",
+    "就捣蛋",
+    "别吓我",
+    "变装啦",
+    "收糖咯"
+   ],
+   "window": [
+    "10-25",
+    "11-01"
+   ],
+   "calendar": "solar",
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "fes-21",
+   "category": "节日",
+   "title": "双十一",
+   "char_id": "double11",
+   "character": "浅紫色小猫，戴黑框眼镜，推一只堆满纸箱的购物车，爪子按计算器，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "凑单与后悔：加购、凑满减、付尾款、退款、下月吃土",
+   "seeds": [
+    "加购了",
+    "凑满减",
+    "付尾款",
+    "退款吧",
+    "吃土了"
+   ],
+   "window": [
+    "11-01",
+    "11-12"
+   ],
+   "calendar": "solar",
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "fes-22",
+   "category": "节日",
+   "title": "圣诞",
+   "char_id": "christmas",
+   "character": "棕色小驯鹿，戴红色小绒帽和金铃铛，背一只红白礼物袋（不出现绿色松枝），2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "平安夜：圣诞快乐、有礼物吗、袜子空了、下雪了、别加班",
+   "seeds": [
+    "圣诞快乐",
+    "有礼物吗",
+    "袜子空了",
+    "下雪啦",
+    "别加班"
+   ],
+   "window": [
+    "12-18",
+    "12-26"
+   ],
+   "calendar": "solar",
+   "status": "used",
+   "used_at": "2026-12-21",
+   "claimed_at": "2026-12-21T15:00:26.049023",
+   "claim_seq": 21,
+   "run_dir": "tracks/emoji/wechat/christmas"
+  },
+  {
+   "id": "fes-23",
+   "category": "节日",
+   "title": "跨年",
+   "char_id": "new-years-eve",
+   "character": "金色小闹钟拟人，圆表盘画上小脸，戴红色小礼帽，举一只气泡杯，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "倒计时与总结：倒计时、新年愿望、又没完成、干杯、明年再说",
+   "seeds": [
+    "倒计时",
+    "许个愿",
+    "又没做完",
+    "干杯",
+    "明年再说"
+   ],
+   "window": [
+    "12-27",
+    "12-31"
+   ],
+   "calendar": "solar",
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "lov-01",
+   "category": "恋人角色",
+   "title": "撒娇女友",
+   "char_id": "clingy-gf",
+   "character": "粉色小奶猫，头戴浅粉蝴蝶结，大眼睛，尾巴卷成心形，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "黏人撒娇的聊天语境：抱抱、在干嘛、不理我了、就要、哼",
+   "seeds": [
+    "抱抱",
+    "在干嘛",
+    "不理我了",
+    "就要嘛",
+    "哼"
+   ],
+   "status": "used",
+   "used_at": "2026-11-19",
+   "claimed_at": "2026-11-19T05:06:12.467811",
+   "claim_seq": 2,
+   "run_dir": "tracks/emoji/wechat/clingy-gf"
+  },
+  {
+   "id": "lov-02",
+   "category": "恋人角色",
+   "title": "直男男友",
+   "char_id": "clueless-bf",
+   "character": "灰蓝色小熊，穿蓝白格子衬衫，表情迟钝，手拿手机，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "经典答非所问：多喝热水、随便、我没生气、买哪个、哦",
+   "seeds": [
+    "多喝热水",
+    "都行",
+    "我没生气",
+    "买哪个",
+    "哦"
+   ],
+   "status": "used",
+   "used_at": "2026-11-21",
+   "claimed_at": "2026-11-21T05:07:42.987417",
+   "claim_seq": 4,
+   "run_dir": "tracks/emoji/wechat/clueless-bf"
+  },
+  {
+   "id": "lov-03",
+   "category": "恋人角色",
+   "title": "异地恋",
+   "char_id": "long-distance",
+   "character": "米白色小海豹，捧着亮屏手机，身边一个小行李箱，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "隔着屏幕：想你了、刚下班、视频吗、信号差、下次见",
+   "seeds": [
+    "想你了",
+    "刚下班",
+    "视频吗",
+    "信号差",
+    "下次见"
+   ],
+   "status": "used",
+   "used_at": "2026-11-24",
+   "claimed_at": "2026-11-24T05:05:30.002687",
+   "claim_seq": 6,
+   "run_dir": "tracks/emoji/wechat/long-distance"
+  },
+  {
+   "id": "lov-04",
+   "category": "恋人角色",
+   "title": "傲娇女友",
+   "char_id": "tsundere-gf",
+   "character": "淡紫色小猫，扎双马尾，抱着手臂别过脸，脸颊泛红，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "嘴硬心软：才没有、随便你、谁要你管、好吧",
+   "seeds": [
+    "才没有",
+    "随便你",
+    "谁要你管",
+    "哼",
+    "好吧"
+   ],
+   "status": "used",
+   "used_at": "2026-11-26",
+   "claimed_at": "2026-11-26T05:08:30.895077",
+   "claim_seq": 8,
+   "run_dir": "tracks/emoji/wechat/tsundere-gf"
+  },
+  {
+   "id": "lov-05",
+   "category": "恋人角色",
+   "title": "黏人小男友",
+   "char_id": "clingy-bf",
+   "character": "奶黄色小奶狗，垂耳，围红色小围巾，尾巴摇成残影，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "等回复的一整天：在吗、几点、我等你、一起走、别走",
+   "seeds": [
+    "在吗",
+    "几点的",
+    "我等你",
+    "一起走",
+    "别走嘛"
+   ],
+   "status": "used",
+   "used_at": "2026-11-28",
+   "claimed_at": "2026-11-28T05:08:06.982672",
+   "claim_seq": 10,
+   "run_dir": "tracks/emoji/wechat/clingy-bf"
+  },
+  {
+   "id": "lov-06",
+   "category": "恋人角色",
+   "title": "哄人专用",
+   "char_id": "apology",
+   "character": "米白色小仓鼠，捧一小束粉色纸花（无绿叶），低头鞠躬，眼角带泪，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "求和全套：我错了、别生气、给你买、抱一下、原谅我",
+   "seeds": [
+    "我错了",
+    "别生气",
+    "给你买",
+    "抱一下",
+    "原谅我"
+   ],
+   "status": "used",
+   "used_at": "2026-11-30",
+   "claimed_at": "2026-11-30T05:05:34.274060",
+   "claim_seq": 12,
+   "run_dir": "tracks/emoji/wechat/apology"
+  },
+  {
+   "id": "lov-07",
+   "category": "恋人角色",
+   "title": "恋爱脑",
+   "char_id": "lovebrain",
+   "character": "粉橘色小水獭，眼里冒粉色爱心，抱手机贴脸，周围小星星，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "满脑子都是对方：他好帅、秒回了、在想你、又看手机、完了",
+   "seeds": [
+    "他好帅",
+    "秒回了",
+    "在想你",
+    "又看手机",
+    "完了"
+   ],
+   "status": "used",
+   "used_at": "2026-12-02",
+   "claimed_at": "2026-12-02T05:06:57.114933",
+   "claim_seq": 14,
+   "run_dir": "tracks/emoji/wechat/lovebrain"
+  },
+  {
+   "id": "lov-08",
+   "category": "恋人角色",
+   "title": "老夫老妻",
+   "char_id": "old-couple",
+   "character": "灰白色小猫，戴老花镜，端一只保温杯，披针织小开衫，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "日常默契：早点睡、吃药了吗、买点菜、别看电视、走着",
+   "seeds": [
+    "早点睡",
+    "吃药了吗",
+    "买点菜",
+    "别看了",
+    "走着"
+   ],
+   "status": "used",
+   "used_at": "2026-12-04",
+   "claimed_at": "2026-12-04T05:05:35.599842",
+   "claim_seq": 16,
+   "run_dir": "tracks/emoji/wechat/old-couple"
+  },
+  {
+   "id": "lov-09",
+   "category": "恋人角色",
+   "title": "暗恋中",
+   "char_id": "crush",
+   "character": "淡粉色小鹿，小鹿角，双手捂脸，从指缝偷看，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "没说出口的那些：他看我了、不敢说、假装路过、发错了、删掉",
+   "seeds": [
+    "他看我了",
+    "不敢说",
+    "假装路过",
+    "发错了",
+    "快删掉"
+   ],
+   "status": "used",
+   "used_at": "2026-12-06",
+   "claimed_at": "2026-12-06T05:06:09.254569",
+   "claim_seq": 18,
+   "run_dir": "tracks/emoji/wechat/crush"
+  },
+  {
+   "id": "lov-10",
+   "category": "恋人角色",
+   "title": "刚在一起",
+   "char_id": "new-couple",
+   "character": "奶油色小鸡，脸颊两团红晕，捂着半张脸，手指勾着小指头，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "新鲜劲儿：牵手吗、官宣、叫什么呢、别盯着看、第一次",
+   "seeds": [
+    "牵手吗",
+    "官宣啦",
+    "叫什么呢",
+    "别盯着看",
+    "第一次"
+   ],
+   "status": "used",
+   "used_at": "2026-12-08",
+   "claimed_at": "2026-12-08T05:07:21.699438",
+   "claim_seq": 20,
+   "run_dir": "tracks/emoji/wechat/new-couple"
+  },
+  {
+   "id": "lov-11",
+   "category": "恋人角色",
+   "title": "冷战现场",
+   "char_id": "cold-war",
+   "character": "深灰色小猫，背对画面坐着，耳朵压平，尾巴僵直，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "谁先开口：哦、随便、不说了、你去吧、和好吧",
+   "seeds": [
+    "哦",
+    "随便",
+    "不说了",
+    "你去吧",
+    "和好吧"
+   ],
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "lov-12",
+   "category": "恋人角色",
+   "title": "周末约会",
+   "char_id": "date-weekend",
+   "character": "淡黄色小鸭，挎一只小圆包，戴红色小发夹，抬头看表，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "约会的全流程：几点、吃什么、我到了、看电影、下次",
+   "seeds": [
+    "几点呀",
+    "吃什么",
+    "我到了",
+    "看电影",
+    "下次还来"
+   ],
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "lov-13",
+   "category": "恋人角色",
+   "title": "求婚",
+   "char_id": "proposal",
+   "character": "米白色小企鹅，系红色小领结，单爪捧打开的戒指盒，爪子在抖，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "那一刻：嫁给我、愿意吗、手抖、答应了、哭啦",
+   "seeds": [
+    "嫁给我",
+    "愿意吗",
+    "手在抖",
+    "答应了",
+    "哭啦"
+   ],
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "lov-14",
+   "category": "恋人角色",
+   "title": "催婚现场",
+   "char_id": "marriage-push",
+   "character": "浅棕色小土拨鼠，双手捂耳，缩着脖子，身后一堆问号，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "过年被问：有对象吗、别催、明年、随缘、换话题",
+   "seeds": [
+    "有对象吗",
+    "别催了",
+    "明年吧",
+    "随缘",
+    "换话题"
+   ],
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "lov-15",
+   "category": "恋人角色",
+   "title": "和好如初",
+   "char_id": "make-up",
+   "character": "粉白色小羊，卷毛，额头贴一小块创可贴，张开双手要抱抱，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "吵完架：和好吧、我先说、不吵了、抱一下、吃饭去",
+   "seeds": [
+    "和好吧",
+    "我先说",
+    "不吵了",
+    "抱一下",
+    "吃饭去"
+   ],
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "lov-16",
+   "category": "恋人角色",
+   "title": "睡前聊天",
+   "char_id": "goodnight",
+   "character": "淡紫色小考拉，抱一只小枕头，眼睛半睁，耳边飘小月亮，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "舍不得挂：困了、再聊五分钟、晚安、别挂、梦里见",
+   "seeds": [
+    "困了",
+    "再聊五分钟",
+    "晚安",
+    "别挂",
+    "梦里见"
+   ],
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "lov-17",
+   "category": "恋人角色",
+   "title": "纪念日",
+   "char_id": "anniversary",
+   "character": "奶白色小猫，抱一本红色小日历，歪头看，尾巴卷成问号，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "记不记得：今天几号、记得吗、忘了吧、补个礼、又一年",
+   "seeds": [
+    "今天几号",
+    "记得吗",
+    "忘了吧",
+    "补个礼",
+    "又一年"
+   ],
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "lov-18",
+   "category": "恋人角色",
+   "title": "吃醋了",
+   "char_id": "jealous",
+   "character": "橘色小虎，鼓着腮帮子，抱臂斜眼，头顶一小团酸气云，2D扁平矢量插画粗黑描边，全身无任何绿色",
+   "angle": "酸溜溜：那是谁、笑什么、不理你、解释一下、哼",
+   "seeds": [
+    "那是谁",
+    "笑什么",
+    "不理你",
+    "解释一下",
+    "哼"
+   ],
+   "status": "pending",
+   "used_at": null
+  },
+  {
+   "id": "edu-01",
+   "category": "校园",
+   "title": "数学老师",
+   "char_id": "math-teacher",
+   "character": "圆脸橘猫，戴黑框眼镜，穿深蓝针织马甲和白衬衫，胸口口袋别一支红色钢笔，淡粉腮红，2D扁平矢量插画粗黑描边，角色配色不含任何绿色",
+   "angle": "数学课的经典瞬间：上课、讲题、点名、拖堂、考试、改卷",
+   "seeds": [
+    "上课",
+    "看黑板",
+    "这题送分",
+    "谁没交",
+    "又拖堂"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "edu-02",
+   "category": "校园",
+   "title": "班主任",
+   "char_id": "class-teacher",
+   "character": "圆脸棕色小熊，戴银色细框眼镜，穿米色西装外套，胸前别红色小胸牌，淡粉腮红，2D扁平矢量插画粗黑描边，角色配色不含任何绿色",
+   "angle": "班级里的碎碎念：早读、纪律、家长会、跑操、期末评语",
+   "seeds": [
+    "安静点",
+    "叫家长",
+    "早读啦",
+    "跑操去",
+    "放学了"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "edu-03",
+   "category": "校园",
+   "title": "英语老师",
+   "char_id": "english-teacher",
+   "character": "圆脸白色小兔，齐耳短发，戴金色小圆耳环，穿浅蓝色衬衫，淡粉腮红，2D扁平矢量插画粗黑描边，角色配色不含任何绿色",
+   "angle": "背单词、听力、听写、口语课的日常",
+   "seeds": [
+    "背单词",
+    "听写啦",
+    "跟我读",
+    "再来一遍",
+    "下课"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "edu-04",
+   "category": "校园",
+   "title": "体育老师",
+   "char_id": "pe-teacher",
+   "character": "圆脸小麦色小狗，反戴红色棒球帽，穿白色运动短袖，脖子上挂一只银色哨子，2D扁平矢量插画粗黑描边，角色配色不含任何绿色",
+   "angle": "体育课集合、跑步、自由活动与下雨改自习",
+   "seeds": [
+    "集合啦",
+    "跑两圈",
+    "自由活动",
+    "下雨改自习",
+    "解散"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "edu-05",
+   "category": "校园",
+   "title": "美术老师",
+   "char_id": "art-teacher",
+   "character": "圆脸白色小羊，戴米色贝雷帽，穿浅棕色围裙，手里常露半截彩色铅笔，淡粉腮红，2D扁平矢量插画粗黑描边，角色配色不含任何绿色",
+   "angle": "画画课的点名、调色、交作业与展评",
+   "seeds": [
+    "画什么",
+    "调色盘",
+    "交作业",
+    "真不错",
+    "下节课带彩笔"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "edu-06",
+   "category": "校园",
+   "title": "幼儿园老师",
+   "char_id": "kindergarten-teacher",
+   "character": "圆脸粉色小猪，扎两个小马尾，穿浅黄色背带裙，淡粉腮红，2D扁平矢量插画粗黑描边，角色配色不含任何绿色",
+   "angle": "带小朋友的日常：排队、吃饭、午睡、表扬、放学",
+   "seeds": [
+    "排排队",
+    "真棒",
+    "吃饭啦",
+    "午睡啦",
+    "明天见"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "edu-07",
+   "category": "校园",
+   "title": "考研党",
+   "char_id": "kaoyan-student",
+   "character": "圆脸灰色小猫，戴黑框眼镜，背红色双肩包，穿米白色卫衣，淡粉腮红，2D扁平矢量插画粗黑描边，角色配色不含任何绿色",
+   "angle": "图书馆、背书、刷题、冲刺与上岸",
+   "seeds": [
+    "图书馆",
+    "背书去",
+    "刷题中",
+    "我要上岸",
+    "加油"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "edu-08",
+   "category": "校园",
+   "title": "大学生日常",
+   "char_id": "college-student",
+   "character": "圆脸灰白小企鹅，戴黑框眼镜，穿浅蓝色连帽卫衣，淡粉腮红，2D扁平矢量插画粗黑描边，角色配色不含任何绿色",
+   "angle": "早八、点名、期末周、宿舍与放假",
+   "seeds": [
+    "早八",
+    "点名了",
+    "期末周",
+    "回宿舍",
+    "放假啦"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "edu-09",
+   "category": "校园",
+   "title": "班长",
+   "char_id": "class-monitor",
+   "character": "圆脸黄色小鸭，戴红色发卡，穿白色衬衫，胸前别一枚小红花，2D扁平矢量插画粗黑描边，角色配色不含任何绿色",
+   "angle": "收作业、维持纪律、传话、替老师盯班",
+   "seeds": [
+    "交作业",
+    "安静",
+    "老师来了",
+    "收齐了",
+    "我帮你问"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "edu-10",
+   "category": "校园",
+   "title": "宿管阿姨",
+   "char_id": "dorm-auntie",
+   "character": "圆脸棕色小熊，戴金色老花镜，穿紫色开衫，腰间挂一串银色钥匙，淡粉腮红，2D扁平矢量插画粗黑描边，角色配色不含任何绿色",
+   "angle": "查寝、熄灯、晚归与收快递",
+   "seeds": [
+    "查寝了",
+    "熄灯啦",
+    "快下楼",
+    "别晚归",
+    "快递到了"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "life-01",
+   "category": "生活",
+   "title": "打工人",
+   "char_id": "ot-worker",
+   "character": "圆脸浅灰色小熊，戴蓝色工牌，穿深灰色衬衫，淡淡黑眼圈，2D扁平矢量插画粗黑描边，角色配色不含任何绿色",
+   "angle": "摸鱼、加班、开会、收到与下班",
+   "seeds": [
+    "摸鱼中",
+    "又加班",
+    "开会中",
+    "收到",
+    "下班啦"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "life-02",
+   "category": "生活",
+   "title": "程序员",
+   "char_id": "coder",
+   "character": "圆脸白色小仓鼠，戴黑框眼镜，穿深蓝色连帽卫衣，淡粉腮红，2D扁平矢量插画粗黑描边，角色配色不含任何绿色",
+   "angle": "改需求、上线、报错与下班",
+   "seeds": [
+    "改需求",
+    "上线啦",
+    "报错了",
+    "别改了",
+    "下班"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "life-03",
+   "category": "生活",
+   "title": "宝妈日常",
+   "char_id": "mom-life",
+   "character": "圆脸米色小熊，扎丸子头，系粉色围裙，淡粉腮红，2D扁平矢量插画粗黑描边，角色配色不含任何绿色",
+   "angle": "喂奶、哄睡、辅食、带娃与晚安",
+   "seeds": [
+    "喂奶中",
+    "哄睡中",
+    "做辅食",
+    "带娃中",
+    "晚安"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "life-04",
+   "category": "生活",
+   "title": "铲屎官",
+   "char_id": "cat-owner",
+   "character": "圆脸粉色小熊，戴猫爪发夹，穿白色短袖，淡粉腮红，2D扁平矢量插画粗黑描边，角色配色不含任何绿色",
+   "angle": "铲屎、投喂、拆家、撸猫与炫耀",
+   "seeds": [
+    "铲屎中",
+    "开饭啦",
+    "又拆家",
+    "撸猫",
+    "好可爱"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "life-05",
+   "category": "生活",
+   "title": "减肥中",
+   "char_id": "dieting",
+   "character": "圆脸白色小兔，穿浅紫色运动背心，手腕戴一条红色运动腕带，淡粉腮红，2D扁平矢量插画粗黑描边，角色配色不含任何绿色",
+   "angle": "管住嘴迈开腿：称重、热量、跑步与立 flag",
+   "seeds": [
+    "我不吃",
+    "算热量",
+    "跑步去",
+    "称体重",
+    "明天再减"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "life-06",
+   "category": "生活",
+   "title": "熬夜党",
+   "char_id": "night-owl",
+   "character": "圆脸灰色小猫，穿深蓝色睡衣，头发翘起一小撮，淡淡黑眼圈，2D扁平矢量插画粗黑描边，角色配色不含任何绿色",
+   "angle": "深夜追剧、刷手机与第二天后悔",
+   "seeds": [
+    "再玩会",
+    "几点了",
+    "明早再说",
+    "眼睛好酸",
+    "晚安"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "life-07",
+   "category": "生活",
+   "title": "干饭人",
+   "char_id": "foodie",
+   "character": "圆脸橘色小猪，系蓝白格子围嘴，淡粉腮红，2D扁平矢量插画粗黑描边，角色配色不含任何绿色",
+   "angle": "今天吃啥、开饭、加饭与真香",
+   "seeds": [
+    "吃啥",
+    "开饭啦",
+    "再来一碗",
+    "打包",
+    "真香"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "life-08",
+   "category": "生活",
+   "title": "宅家党",
+   "char_id": "homebody",
+   "character": "圆脸白色小熊，穿浅灰色连帽睡衣，戴毛绒耳罩，淡粉腮红，2D扁平矢量插画粗黑描边，角色配色不含任何绿色",
+   "angle": "躺平、外卖、追剧与不想出门",
+   "seeds": [
+    "躺平",
+    "点外卖",
+    "追剧中",
+    "不想出门",
+    "周末快乐"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "life-09",
+   "category": "生活",
+   "title": "退休大爷",
+   "char_id": "retired-uncle",
+   "character": "圆脸白色山羊，戴深灰色渔夫帽，穿米色马甲，留一撮白色小胡子，2D扁平矢量插画粗黑描边，角色配色不含任何绿色",
+   "angle": "下棋、遛弯、早起、喝茶与逗孙子",
+   "seeds": [
+    "下棋去",
+    "遛弯",
+    "早起了",
+    "喝茶",
+    "逗孙子"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "life-10",
+   "category": "生活",
+   "title": "广场舞阿姨",
+   "char_id": "square-dance",
+   "character": "圆脸粉色小兔，卷卷短发，戴粉色发箍，穿红色运动外套，淡粉腮红，2D扁平矢量插画粗黑描边，角色配色不含任何绿色",
+   "angle": "集合、音响、跳舞与明天继续",
+   "seeds": [
+    "跳舞去",
+    "音响呢",
+    "集合啦",
+    "热闹",
+    "明天见"
+   ],
+   "status": "pending"
+  }
+ ]
+}

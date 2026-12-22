@@ -16,6 +16,14 @@ Agent 会自己策划角色与 24 个表情 → 生成 6 份提示词 → 用**�
 
 **依赖**：只需要 Python 3 + Pillow + numpy（不需要 Node.js、不需要 API key）；开始前跑 `python scripts/pipeline.py check` 自检。
 
+## 自带默认选题池（85 条）
+
+`assets/topic_pool.json`：节日 23 / 职业 24 / 校园 10 / 生活 10 / 恋人角色 18，每条含角色外观、切入角度、5 个语气种子、节日窗口（`window`）与 `used` 状态。
+
+- 用户给了主题（如「数学老师」）→ 忽略选题池，按用户主题做；
+- 用户没给主题（如「今天做什么表情包」）→ `python scripts/pipeline.py topics` 按「当天节日窗口内优先 → 节日/职业/校园/生活/恋人角色 轮换（used 最少的类别优先）」给出推荐，取第 1 条展开成 24 个表情；整套 12/12 PASS 后执行 `python scripts/pipeline.py topics --use <id>` 标记已用（写回 `used_at`，失败不标、可重试）。
+- 支持 `--date 2026-12-30` 预看某天的时令题、`--category 校园` 只看某类、`--limit 0` 列全部、`--json` 机读。
+
 ## 为什么是 6 张图 / 4×6 宫格
 
 旧版 WorkBuddy 流水线用 2 张 6×6 宫格装 24 个表情（12 个/张），靠的是 4096×4096 的 4K 出图。豆包电脑版内置生图（Seedream 5.5）实测 **1:1 固定 1536×1536**，3:2 返回 1881×1254——于是改成 **3 张 3:2 的 4 行 × 6 列宫格**：每张 8 个表情、每格裁后约 289×289，缩到 240 是下采样，比旧 6×6 在 1536 下每格 232 还要放大更合适。整套从 5 张变 6 张，换来了不依赖 4K。
@@ -70,7 +78,8 @@ python scripts/pipeline.py verify --out-dir runs/new-years-eve
 ```
 doubao-emojigo/
 ├── SKILL.md                       # 给 AI Agent 的操作手册（Skill 定义）
-├── scripts/pipeline.py            # check / prompts / build / verify 四个子命令
+├── scripts/pipeline.py            # check / topics / prompts / build / verify 五个子命令
+├── assets/topic_pool.json         # 默认选题池（85 条，含节日窗口与 used 状态）
 ├── references/
 │   ├── char-schema.md             # char.json 字段与写法
 │   ├── seedream-notes.md          # 豆包内置生图分辨率实测、提示词避坑、额度说明
