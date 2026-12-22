@@ -41,9 +41,9 @@ description: 表情工坊（doubao-emojigo）——微信动态表情包流水�
 
 ## 工作流
 
-0. **选题 + 写 `char.json`**：
-   - 用户直接给了主题（如「数学老师」）→ 忽略选题池，按用户主题做（`char_id` 取英文短横线，如 `math-teacher`）。
-   - 用户没给主题 → 运行 `python scripts/pipeline.py topics`，取推荐的**第 1 条**（当天在节日窗口内的时令题优先；否则按「节日→职业→校园→生活→恋人角色」轮换，优先 used 最少的类别），读它的 `character`（外观）/ `angle`（角度）/ `seeds`（语气词）展开；`seeds` 只定语气场景，严禁照抄凑数。整套验收 12/12 PASS 后再执行 `python scripts/pipeline.py topics --use <id>` 标记已用（失败不标）。
+0. **选题 + 写 `char.json`**（先判断用户属于哪种说法）：
+   - **用户指定了主题**（如「帮我做一套 数学老师 / 中国人能飞 的表情包」）→ 忽略选题池、不消耗池子。先自行策划：围绕这个主题定一个角色形象（外观、配色不含绿色）+ 拟人化角度，再展开 24 个贴合主题的表情（`char_id` 取英文短横线，如 `math-teacher`），写到输出目录 `char.json`。
+   - **用户让 Agent 自己定**（如「你自己策划一下，帮我做一套表情包」「随便做一个」「今天做什么表情包」）→ 运行 `python scripts/pipeline.py topics`，取推荐的**第 1 条**（当天在节日窗口内的时令题优先；否则按「节日→职业→校园→生活→恋人角色」轮换，优先 used 最少的类别），读它的 `character`（外观）/ `angle`（角度）/ `seeds`（语气词）展开；`seeds` 只定语气场景，严禁照抄凑数。整套验收 12/12 PASS 后再执行 `python scripts/pipeline.py topics --use <id>` 标记已用（失败不标）。
    - 照 `references/char-schema.md` 写 `char.json`：`char_desc_clean`（**纯外观**，无动作词/手持道具词，结尾带「角色配色不含任何绿色」）、`tips`、`upload`、正好 24 个 `expressions`（紧贴主题场景，`text` 1–4 个汉字不重复，`frames` 用 `→` 分 4 段：起始→过程→高潮→回弹，`text_motion` 三选一）。写到输出目录 `char.json`。
 1. **环境自检**：`python scripts/pipeline.py check`；按上面「环境依赖」处理。
 2. **生成 6 份提示词**：`python scripts/pipeline.py prompts --char <out_dir>/char.json --out-dir <out_dir>`。产出 `prompt_0_img0.txt` … `prompt_5_tips.txt` + `gen_plan.json`（每张图的宽高建议、参考图、保存文件名）。提示词原文照传，不要缩写。
