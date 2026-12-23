@@ -1,8 +1,21 @@
+# Python
 __pycache__/
 *.pyc
-.DS_Store
-Thumbs.db
-runs/
 .venv/
 venv/
+
+# 运行产物（pipeline.py 默认输出 ./emoji-output/<char_id>/；runs/ 为 README 示例目录）
+emoji-output/
+runs/
+
+# 日志 / 临时文件
 *.log
+*.tmp
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 编辑器
+.idea/
+.vscode/
